@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (menuBtn.dataset.cal === 'google') openGoogleCalendar(ev);
         if (menuBtn.dataset.cal === 'ics') downloadICS(ev);
       }
-      menuBtn.closest('.cal-dropdown').classList.remove('open');
+      const dd = menuBtn.closest('.cal-dropdown'); if (dd) dd.classList.remove('open');
       return;
     }
 
@@ -206,6 +206,18 @@ function renderCalDropdown(eventId) {
         <button type="button" data-cal="google" data-event-id="${eventId}">Google Calendar</button>
         <button type="button" data-cal="ics" data-event-id="${eventId}">Apple / Outlook (.ics)</button>
       </div>
+    </div>
+  `;
+}
+
+// Two clear buttons, Apple and Google, instead of a dropdown.
+function renderCalButtons(eventId) {
+  const apple = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+  const google = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff" stroke="#DADCE0"/><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3z" fill="#4285F4"/><path d="M21 18a3 3 0 0 1-3 3h-3v-5h6z" fill="#34A853"/><path d="M3 18a3 3 0 0 0 3 3h3v-5H3z" fill="#FBBC04"/><path d="M15 21h3a3 3 0 0 0 3-3v-2h-6z" fill="#EA4335" opacity="0"/><text x="12" y="16.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Arial,sans-serif" fill="#4285F4">31</text></svg>';
+  return `
+    <div class="cal-buttons">
+      <button type="button" class="cal-btn" data-cal="ics" data-event-id="${eventId}" aria-label="Add to Apple Calendar">${apple}<span>Apple Calendar</span></button>
+      <button type="button" class="cal-btn" data-cal="google" data-event-id="${eventId}" aria-label="Add to Google Calendar">${google}<span>Google Calendar</span></button>
     </div>
   `;
 }

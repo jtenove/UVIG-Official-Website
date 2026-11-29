@@ -1471,3 +1471,13 @@ footer{border-radius:var(--r-xl) var(--r-xl) 0 0;}
 /* No blurred colour glare anywhere: drop the drifting background blobs and the soft glows */
 .ambient{display:none !important;}
 .newsletter-promo::before, .leadership-band::after, .nl-cta-box::before{display:none;}
+
+/* Add to calendar: two clear buttons (Apple, Google) */
+.cal-buttons{display:flex; flex-wrap:wrap; gap:8px;}
+.cal-btn{display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--hairline); color:var(--navy-900); border-radius:999px; padding:9px 14px; font:500 13.5px var(--sans); cursor:pointer; transition:border-color .15s ease, background .15s ease; min-height:40px;}
+.cal-btn svg{width:18px; height:18px; flex:none;}
+.cal-btn:hover{border-color:var(--navy-700); background:#F6F8FB;}
+.cal-btn:focus-visible{outline:2px solid var(--navy-600); outline-offset:2px;}
+.ev-actions .cal-buttons{flex:1 1 100%;}
+.ev-actions .cal-btn{flex:1 1 auto; justify-content:center;}
+#upcoming .ev-media.ev-contain{aspect-ratio:1 / 1;}

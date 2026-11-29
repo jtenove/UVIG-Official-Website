@@ -67,11 +67,11 @@ const UVIG_UPCOMING = [
     title: "UVIG Asset Management Panel",
     dateDisplay: "December 2",
     isoDate: "2026-12-02",
-    time: "6:00 PM to 8:00 PM",
-    venue: "David Strong Building (DSB) C118",
+    time: "6:00 PM to 7:30 PM",
+    venue: "David Strong Building, C118",
     partner: "TBD",
-    speakers: "Jade Prezeau, Carter MacLean, Mac Costigan & Harld Seleman",
-    blurb: "Join the UVic Investment Group in hosting an evening with professionals from Victoria's asset management community. Our panelists will talk about how they got started, what their day-to-day looks like, and how students can break into the industry. The evening starts with a one-hour moderated panel, followed by an audience Q&A and time to network with the speakers. Open to all students.",
+    speakers: "N/A",
+    blurb: "An evening with four asset management professionals from Victoria: a panel on how they got started and how to break in, then audience Q&A and networking. Pizza and soft drinks on us. Open to all students.",
     status: "confirmed",
     flyer: "flyer-asset-management-panel.jpg",
     rsvpUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdA5UH760fX1XTs5FFBaBq8x5zJ5ojy_Eb78YWlhJDnmFr4Ew/viewform",
@@ -79,7 +79,7 @@ const UVIG_UPCOMING = [
     pastTag: "Panel",
     pastSpeakers: [
       "Jade Prezeau: Senior Analyst, Private Debt, BCI",
-      "Carter MacLean: Investment Associate, Westerkirk Capital",
+      "Carter MacLean: Investment Associate, Real Estate, Westerkirk Capital",
       "Mac Costigan: Investment Associate, Westerkirk Capital",
       "Harld Seleman: Active Equities, Vancity Investment Management"
     ]
