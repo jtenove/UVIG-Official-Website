@@ -1439,7 +1439,8 @@ footer{border-radius:var(--r-xl) var(--r-xl) 0 0;}
    ============================================================ */
 .page-events .ambient{display:none;}
 .ev-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; margin-top:8px; align-items:stretch;}
-.ev-card{display:flex; flex-direction:column; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--shadow-soft); overflow:hidden; min-width:0;}
+.ev-card{display:flex; flex-direction:column; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--shadow-soft); overflow:visible; min-width:0;}
+.ev-card .ev-media{border-radius:var(--r-lg) var(--r-lg) 0 0; overflow:hidden;}
 .ev-card.highlight{background:linear-gradient(160deg, var(--white) 0%, var(--brass-soft) 100%);}
 .ev-media{position:relative; aspect-ratio:16 / 10; background:var(--navy-900); overflow:hidden; flex:none;}
 .ev-media.has-img{cursor:zoom-in;}
@@ -1481,3 +1482,17 @@ footer{border-radius:var(--r-xl) var(--r-xl) 0 0;}
 .ev-actions .cal-buttons{flex:1 1 100%;}
 .ev-actions .cal-btn{flex:1 1 auto; justify-content:center;}
 #upcoming .ev-media.ev-contain{aspect-ratio:1 / 1;}
+
+/* Add to calendar: single pill with an Apple / Google menu */
+.cal-pill{margin-top:0;}
+.cal-pill .cal-trigger{background:var(--white); border:1px solid var(--hairline); border-radius:999px; padding:9px 16px; min-height:40px; font:500 13.5px var(--sans); color:var(--navy-900); gap:8px;}
+.cal-pill .cal-trigger:hover{border-color:var(--navy-700); background:#F6F8FB; color:var(--navy-900);}
+.cal-pill .cal-ico{width:16px; height:16px; opacity:1;}
+.cal-pill .cal-chev{width:12px; height:12px; opacity:.6; transition:transform .16s ease;}
+.cal-pill.open .cal-chev{transform:rotate(180deg);}
+.cal-pill .cal-menu{top:auto; bottom:100%; margin:0 0 8px; min-width:210px; padding:4px;}
+.cal-pill .cal-menu button{display:flex; align-items:center; gap:10px; padding:10px 12px; font-size:14px; border-radius:6px; min-height:44px;}
+.cal-pill .cal-menu button svg{width:20px; height:20px; flex:none;}
+.cal-pill .cal-menu button + button{border-top:none;}
+.ev-actions .cal-dropdown.cal-pill{flex:0 0 auto;}
+.next-event-banner .cal-pill .cal-trigger{color:var(--navy-900);}
