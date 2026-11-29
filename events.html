@@ -190,7 +190,7 @@ UVIG_READY(function () {
             <span><strong>Venue</strong>${renderVenue(ev)}</span>
             ${ev.speakers && ev.speakers !== 'N/A' ? `<span><strong>Speakers</strong>${ev.speakers}</span>` : ''}
           </div>
-          <div class="ev-actions">${rsvp}${renderCalDropdown(ev.id)}</div>
+          <div class="ev-actions">${rsvp}${renderCalButtons(ev.id)}</div>
         </div>
       </article>`;
     }).join('') + `</div>`;
