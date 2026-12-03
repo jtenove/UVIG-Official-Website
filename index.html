@@ -319,7 +319,7 @@ UVIG_READY(function () {
 
   // ---- Upcoming events: single poster banner (next confirmed, not-yet-happened event) ----
   (function(){
-    const todayISO = new Date().toISOString().slice(0, 10);
+    const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date()); // Victoria's date, not UTC
     const upcoming = UVIG_UPCOMING
       .filter(ev => ev.status === 'confirmed' && ev.isoDate >= todayISO)
       .sort((a,b) => new Date(a.isoDate) - new Date(b.isoDate));

@@ -143,7 +143,7 @@
 UVIG_READY(function () {
   // ---- Event cards: every event (upcoming or past) uses the same layout,
   // image on top, text below. Events without an image get a branded tile. ----
-  const todayISO = new Date().toISOString().slice(0, 10);
+  const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date()); // Victoria's date, not UTC
   const attr = v => String(v).replace(/"/g, '&quot;');
 
   function mediaHTML(photos, title, placeholderText, placeholderSub) {
