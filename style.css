@@ -1766,3 +1766,8 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
 .hero-carousel .hero-actions .btn{width:100%;}
 .hero-carousel .hero-actions .btn-primary{background:var(--white); border-color:var(--white); color:var(--navy-900);}
 .hero-carousel .hero-actions .btn-primary:hover{background:var(--surface-alt); border-color:var(--surface-alt);}
+
+/* Home: header links appear only once you scroll (the hero already shows the same choices) */
+.masthead-home .primary-nav, .masthead-home .header-actions-mobile{transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;}
+.masthead-home:not(.scrolled) .primary-nav, .masthead-home:not(.scrolled) .header-actions-mobile{opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;}
+.success-screen .btn{margin-top:28px;}
