@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="UVIG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-events">
@@ -50,9 +50,8 @@
   <section class="page-hero page-hero-photo">
     <div class="page-hero-bg parallax-bg" data-content-bg="events.hero.image" style="background-image:url('photo-longship-2.jpg');"></div>
     <div class="wrap">
-      <span class="hero-eyebrow" data-content="events.hero.eyebrow">SPEAKERS, PANELS &amp; SOCIALS</span>
       <h1 data-content="events.hero.title">Events</h1>
-      <p class="lede" data-content="events.hero.lede">Everything happening this season, plus a look back at the panels, workshops and socials that came before it.</p>
+      <p class="lede" data-content="events.hero.lede">Panels, workshops and socials, this season and before.</p>
     </div>
   </section>
 
@@ -60,7 +59,6 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-content="events.upcoming.heading">This season</h2>
-        <span class="section-note" data-content="events.upcoming.note">2026 / 27</span>
       </div>
       <div id="upcomingList"></div>
     </div>
@@ -70,7 +68,6 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-content="events.past.heading">Past events</h2>
-        <span class="section-note" data-content="events.past.note">A LOOK BACK</span>
       </div>
       <div id="pastGrid" class="ev-grid"></div>
     </div>
@@ -80,7 +77,6 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-content="events.hosted.heading">Who we've hosted</h2>
-        <span class="section-note" data-content="events.hosted.note">FIRMS &amp; SPEAKERS FROM PAST EVENTS</span>
       </div>
     </div>
     <div class="firms-marquee" aria-hidden="true">
@@ -182,7 +178,6 @@ UVIG_READY(function () {
       <article class="ev-card" id="${ev.id}">
         ${mediaHTML(ev.flyer ? [ev.flyer] : [], ev.title + ' flyer', day, mon)}
         <div class="ev-body">
-          <span class="ev-tag">${ev.partner && ev.partner !== 'TBD' ? 'With ' + ev.partner : 'UVIG event'}</span>
           <h3>${ev.title}</h3>
           <div class="ev-when">${when}</div>
           <p>${ev.blurb}</p>
@@ -216,11 +211,10 @@ UVIG_READY(function () {
       <article class="ev-card${ev.highlight ? ' highlight' : ''}">
         ${mediaHTML(ev.photos || [], ev.title, ev.dateDisplay, ev.tag)}
         <div class="ev-body">
-          <span class="ev-tag">${ev.tag}</span>
           <h3>${ev.title}</h3>
           <div class="ev-when">${ev.dateDisplay} · ${ev.venue}</div>
           <p>${ev.blurb}</p>
-          ${ev.speakers ? `<div class="ev-speakers">${ev.speakers.join(' · ')}</div>` : ''}
+          ${ev.speakers ? `<div class="ev-speakers">${ev.speakers.map(x => x.split(':')[0].trim()).join(' · ')}</div>` : ''}
         </div>
       </article>
     `).join('');

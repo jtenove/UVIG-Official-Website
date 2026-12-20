@@ -19,7 +19,7 @@ const UVIG_UPCOMING = [
     venue: "McKinnon Building, Room 150",
     partner: "Longship Investment Club",
     speakers: "UVIG & Longship Exec(s)",
-    blurb: "An evening of mentorship, guidance and career exploration in finance, co-hosted with Longship Investment Club. Open to all students, no experience necessary.",
+    blurb: "Season kickoff co-hosted with Longship Investment Club: mentorship and career exploration in finance. Open to all students.",
     status: "confirmed",
     cardStyle: "flyer",
     flyer: "flyer-kickoff-2026.jpg"
@@ -34,11 +34,11 @@ const UVIG_UPCOMING = [
     venuePhotos: ["photo-hickman-105.jpg"],
     partner: "UVic Girls That Invest",
     speakers: "4 wealth management professionals from Victoria",
-    blurb: "Co-hosted with UVic Girls That Invest, this panel brings together four wealth management professionals from across Victoria's investment community to talk through how they built their careers, what the work actually looks like day to day, and how students can start building a path into the field. Open to all students, no finance background required.",
+    blurb: "Co-hosted with UVic Girls That Invest: four Victoria wealth management professionals on how they built their careers and how students can get started. No finance background required.",
     status: "confirmed",
     // Shown on the Events page "Past events" grid once the date has passed.
     pastTag: "Panel",
-    pastBlurb: "Co-hosted with UVic Girls That Invest and presented with Raymond James, a panel of four wealth management professionals from Victoria shared how they got into the industry, what the work looks like day to day, and advice for getting started, followed by audience Q&A and networking with food and drinks.",
+    pastBlurb: "Co-hosted with UVic Girls That Invest and Raymond James: four Victoria wealth management professionals on breaking into the industry, followed by Q&A and networking.",
     pastPhotos: ["photo-wm-poster.jpg", "photo-wm-speakers.jpg", "photo-wm-panel.jpg"],
     pastSpeakers: [
       "Amanda Dumitru: Senior Wealth Advisor, IG Wealth Management",
@@ -56,7 +56,7 @@ const UVIG_UPCOMING = [
     venue: "The Rack Bistro, 1550 Cedar Hill Cross Rd",
     partner: "TBD",
     speakers: "N/A",
-    blurb: "Close out the term at the UVIG Finance Social! Connect with fellow students interested in finance before exams take over. Plus, it's Wing Wednesday at The Rack! All ages welcome. Bring a friend.",
+    blurb: "Close out the term with fellow finance students at The Rack on Wing Wednesday. All ages welcome. Bring a friend.",
     status: "confirmed",
     venuePhotos: ["photo-rack-bistro-1.jpg", "photo-rack-bistro-2.jpg"],
     flyer: "flyer-finance-social-2026.jpg",
@@ -71,7 +71,7 @@ const UVIG_UPCOMING = [
     venue: "David Strong Building, C118",
     partner: "TBD",
     speakers: "N/A",
-    blurb: "An evening with four asset management professionals from Victoria: a panel on how they got started and how to break in, then audience Q&A and networking. Pizza and soft drinks on us. Open to all students.",
+    blurb: "Four Victoria asset management professionals on how they got started and how to break in, then Q&A and networking. Pizza and soft drinks on us.",
     status: "confirmed",
     flyer: "flyer-asset-management-panel.jpg",
     rsvpUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdA5UH760fX1XTs5FFBaBq8x5zJ5ojy_Eb78YWlhJDnmFr4Ew/viewform",
@@ -114,14 +114,14 @@ const UVIG_PAST = [
     dateDisplay: "October 21",
     venue: "DSB C108",
     tag: "Panel",
-    blurb: "UVic alumni in asset management and investment roles shared career journeys and practical advice on portfolio management and research."
+    blurb: "UVic alumni in asset management shared career journeys and advice on portfolio management and research."
   },
   {
     title: "Annual Finance Networking Event",
     dateDisplay: "October 23",
     venue: "David Strong Building C118",
     tag: "Networking",
-    blurb: "Doors, panelist Q&A, networking and close: a full evening connecting students with finance professionals in Victoria."
+    blurb: "A full evening of panelist Q&A and networking with Victoria finance professionals."
   },
   {
     title: "Professional Development Workshop",
@@ -135,7 +135,7 @@ const UVIG_PAST = [
     dateDisplay: "October 27 & February 24",
     venue: "Michele Pujol Room, SUB",
     tag: "Partner event",
-    blurb: "A recurring sandwich-buffet networking lunch run with the Commerce Students' Society, featuring finance professionals as speakers.",
+    blurb: "A recurring networking lunch with the Commerce Students' Society and finance professionals.",
     speakers: ["Shaun Rosson, CFP: IG Wealth Management"],
     photos: ["photo-css-lunch-1.jpg", "photo-css-lunch-2.jpg"]
   },
@@ -152,7 +152,7 @@ const UVIG_PAST = [
     dateDisplay: "November 24",
     venue: "David Strong Building C118",
     tag: "Panel",
-    blurb: "Four professionals working in asset management and investment roles shared their stories. Open to everyone.",
+    blurb: "Four asset management and investment professionals shared their stories. Open to everyone.",
     speakers: [
       "James Alder, CFA: Portfolio Manager, Westerkirk Capital",
       "Ian Johnson, CFA: Director of Investments, Victoria Foundation",
@@ -172,14 +172,14 @@ const UVIG_PAST = [
     dateDisplay: "January 15 – February 14",
     venue: "Zoom / DSB",
     tag: "Workshop series",
-    blurb: "Multi-part series covering behavioral prep, technical prep and a mock-interview clinic ahead of internship application season."
+    blurb: "Behavioral prep, technical prep and a mock-interview clinic ahead of internship season."
   },
   {
     title: "Gateway to Venture Capital (adVENTURE Series)",
     dateDisplay: "February 11",
     venue: "DSB C103",
     tag: "Partner event",
-    blurb: "An interactive night with CVCA (Canadian Venture Capital Association) featuring a hands-on pitch-style fund management challenge and Q&A with industry leaders."
+    blurb: "A hands-on pitch-style fund management challenge and Q&A with industry leaders, with CVCA."
   },
   {
     title: "UVIG Stock Picking Competition",
@@ -194,7 +194,7 @@ const UVIG_PAST = [
     dateDisplay: "Friday",
     venue: "Virtual",
     tag: "Partner event",
-    blurb: "Q&A with the CEO of Wall Street Oasis, announcing UVIG's member partnership: bootcamps, Bloomberg access and course discounts.",
+    blurb: "Q&A with the Wall Street Oasis CEO and the launch of UVIG's member partnership: bootcamps, Bloomberg access and course discounts.",
     speakers: ["Patrick Curtis: CEO, Wall Street Oasis"]
   },
   {
@@ -216,7 +216,7 @@ const UVIG_REPORTS = [
     sector: "Consumer Staples",
     authors: "Owen Harrington, Maia Bell, Carter Guerin & Mariah Luzon",
     date: "November 2026",
-    blurb: "A look at the defensive $5.0T consumer staples sector: steady demand against rising costs, tariffs and interest-rate pressure, with coverage of General Mills, Coca-Cola, Procter & Gamble, and Costco.",
+    blurb: "The defensive $5.0T consumer staples sector: steady demand against rising costs, tariffs and rates. Covers General Mills, Coca-Cola, P&G and Costco.",
     pdf: "report-consumer-staples-2026.pdf",
     cover: "report-cover-consumer-staples-2026.jpg",
     isNew: true
@@ -226,7 +226,7 @@ const UVIG_REPORTS = [
     sector: "Healthcare",
     authors: "Kavin Bawa, Émilie Doyon, Jonathan Khoo & Peter Mikulash",
     date: "October 2025",
-    blurb: "A look at the healthcare sector's growth drivers: AI in clinical care, an aging population, and coverage of Johnson & Johnson, Roche, UnitedHealth, and Medtronic.",
+    blurb: "Healthcare growth drivers: AI in clinical care and an aging population. Covers J&J, Roche, UnitedHealth and Medtronic.",
     pdf: "report-healthcare-2025.pdf",
     cover: "report-cover-healthcare-2025.jpg"
   },
@@ -235,7 +235,7 @@ const UVIG_REPORTS = [
     sector: "Transportation",
     authors: "Kavin Bawa, Émilie Doyon, Jonathan Khoo & Peter Mikulash",
     date: "November 2025",
-    blurb: "An analysis of the $8.54T global transportation sector: freight modes, sustainability and digitization trends, and coverage of Delta, Maersk, and Canadian National Railway.",
+    blurb: "The $8.54T global transportation sector: freight, sustainability and digitization. Covers Delta, Maersk and CN Rail.",
     pdf: "report-transportation-2025.pdf",
     cover: "report-cover-transportation-2025.jpg"
   },
@@ -244,7 +244,7 @@ const UVIG_REPORTS = [
     sector: "Consumer Discretionary",
     authors: "Kavin Bawa, Émilie Doyon, Jonathan Khoo & Peter Mikulash",
     date: "September 2025",
-    blurb: "Covering the $13.66T consumer discretionary market: digitization and sustainability trends, and analysis of Amazon, McDonald's, Nike, and Tesla.",
+    blurb: "The $13.66T consumer discretionary market: digitization and sustainability. Covers Amazon, McDonald's, Nike and Tesla.",
     pdf: "report-consumer-discretionary-2025.pdf",
     cover: "report-cover-consumer-discretionary-2025.jpg"
   }

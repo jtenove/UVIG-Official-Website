@@ -11,8 +11,8 @@
   --green:#1F7A4D;
   --red:#B03A2E;
   --serif:'Source Serif 4', Georgia, serif;
-  --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans:'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --mono:'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --maxw:1180px;
   --ease:cubic-bezier(.4,0,.2,1);
 }
@@ -1724,3 +1724,39 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
   .footer-grid > div:first-child{grid-column:1 / -1;}
   footer{padding:48px 0 28px;}
 }
+
+/* ============================================================
+   v4 — quieter type, image-led layout
+   Small text is plain sentence case in the classic sans: no
+   tracked capitals, no monospace. Images get more room, copy less.
+   ============================================================ */
+.wordmark small{letter-spacing:.04em; font-weight:500;}
+.hero-carousel .hero-est{display:none;}
+.leadership-band .lb-label{text-transform:none; letter-spacing:0; font-size:var(--fs-small); font-weight:500; margin-bottom:6px;}
+.partners-label, .footer-grid h4, .cw-clue-group h3, .speaker-group-title, .ev-meta strong, .ev-ph span{text-transform:none; letter-spacing:0;}
+.partners-label{font-size:var(--fs-small); font-weight:500;}
+.footer-grid h4{font-size:var(--fs-body); font-weight:600;}
+.cw-clue-group h3, .speaker-group-title{font-size:var(--fs-body); font-weight:600; color:var(--navy-900);}
+.ev-meta strong{font-size:var(--fs-caption); font-weight:600; color:var(--navy-900);}
+.ev-ph span{display:none;}
+.sector-tag, .research-tag, .coming-soon-tag, .planned-badge, .pending-badge{letter-spacing:0; font-size:var(--fs-caption); font-weight:500;}
+.report-date, .ev-when, .past-card .meta, .event-meta-row, .carousel-counter, .fr-date{font-family:var(--sans); letter-spacing:0; text-transform:none; font-variant-numeric:tabular-nums;}
+.ev-when{font-size:var(--fs-small); color:var(--graphite);}
+.section-head .section-note{font-weight:500;}
+
+/* More room for pictures */
+.feature-photo-card .fp-image{height:240px;}
+.involved-card .ic-image, .ic-frame{height:240px;}
+.ev-media{aspect-ratio:4 / 3;}
+#past .ev-media, #firms .ev-media{aspect-ratio:4 / 3;}
+#upcoming .ev-media{aspect-ratio:16 / 9;}
+.ev-body{padding:20px 24px 24px;}
+.ev-body h3{margin-top:0;}
+
+/* Less text on cards */
+.ev-body p, .report-blurb{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden;}
+.ev-speakers, .report-authors{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;}
+@media (max-width:640px){
+  .feature-photo-card .fp-image, .involved-card .ic-image, .ic-frame{height:200px;}
+}
+.sector-tag, .research-tag{white-space:nowrap;}
