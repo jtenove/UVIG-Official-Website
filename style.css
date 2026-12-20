@@ -1760,3 +1760,9 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
   .feature-photo-card .fp-image, .involved-card .ic-image, .ic-frame{height:200px;}
 }
 .sector-tag, .research-tag{white-space:nowrap;}
+
+/* Home hero: three equal actions stacked, desktop and mobile */
+.hero-carousel .hero-actions{flex-direction:column; align-items:stretch; gap:12px; width:min(300px, 100%); margin-top:32px;}
+.hero-carousel .hero-actions .btn{width:100%;}
+.hero-carousel .hero-actions .btn-primary{background:var(--white); border-color:var(--white); color:var(--navy-900);}
+.hero-carousel .hero-actions .btn-primary:hover{background:var(--surface-alt); border-color:var(--surface-alt);}
