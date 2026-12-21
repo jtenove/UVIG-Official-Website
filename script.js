@@ -378,27 +378,27 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     counters.forEach(el => observer.observe(el));
   })();
 
-  // ---- 2b. Featured Research carousel (home page only): swipeable, arrows + dots ----
+  // ---- 2b. Featured Research (home): cover-flow. The newest report sits in front, its neighbours slightly
+  //          behind on either side; only three are ever visible. Click a side cover to bring it forward. ----
   (function () {
     const track = document.getElementById('frTrack');
     if (!track || typeof UVIG_REPORTS === 'undefined') return;
     const reports = UVIG_REPORTS.filter(r => !r.pending);
     if (!reports.length) return;
-    // A report marked "isNew" opens centered, with neighbours peeking in on both sides.
     const newIdx = reports.findIndex(r => r.isNew);
     if (newIdx > -1 && reports.length > 2) {
       const [fresh] = reports.splice(newIdx, 1);
-      reports.splice(Math.floor((reports.length) / 2), 0, fresh);
+      reports.splice(Math.floor(reports.length / 2), 0, fresh);
     }
     track.innerHTML = reports.map(r => `
       <div class="fr-slide">
-        <a href="${r.pdf}" target="_blank" rel="noopener" class="rpt rpt-home" aria-label="Open ${r.title} (PDF)">
-          ${uvigBook(r)}
-          <span class="rpt-text">
-            <span class="rpt-meta">${r.sector || ''}${r.date ? ' · ' + r.date : ''}</span>
-            <span class="rpt-cta">Read report</span>
+        <div class="rpt rpt-home">
+          <a href="${r.pdf}" target="_blank" rel="noopener" class="book-link" aria-label="Open ${r.title} (PDF)">${uvigBook(r)}</a>
+          <span class="rpt-actions">
+            <a href="${r.pdf}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read</a>
+            <a href="${r.pdf}" download class="btn btn-ghost btn-sm">Download</a>
           </span>
-        </a>
+        </div>
       </div>
     `).join('');
 
@@ -406,70 +406,39 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     const dotsEl = document.getElementById('frDots');
     const prevBtn = document.getElementById('frPrev');
     const nextBtn = document.getElementById('frNext');
-    if (reports.length < 2) { prevBtn.style.display = 'none'; nextBtn.style.display = 'none'; return; }
-
-    dotsEl.innerHTML = reports.map((_, i) => `<button class="fr-dot${i === 0 ? ' active' : ''}" aria-label="Go to report ${i + 1}"></button>`).join('');
-    const dots = [...dotsEl.children];
     const slides = [...track.children];
     const total = reports.length;
     let index = Math.max(0, reports.findIndex(r => r.isNew));
-    if (index === 0 && !reports[0].isNew) index = Math.floor((total - 1) / 2); // otherwise open on the middle report
-    let dragging = false, startX = 0, startOffset = 0;
+    if (index === 0 && !reports[0].isNew) index = Math.floor((total - 1) / 2);
+    dotsEl.innerHTML = reports.map((_, i) => `<button class="fr-dot" aria-label="Show report ${i + 1}"></button>`).join('');
+    const dots = [...dotsEl.children];
 
-    // Centers the active slide in the viewport, so its neighbors peek in on either side.
-    function offsetFor(i) {
-      const slideWidth = slides[0].getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(track).gap) || 0;
-      const viewportWidth = carousel.getBoundingClientRect().width;
-      return (viewportWidth - slideWidth) / 2 - i * (slideWidth + gap);
-    }
-    // Nav arrows are centered on the image's actual rendered height (it scales
-    // with card width via aspect-ratio, so this is re-measured on every resize).
-    function positionNav() {
-      const img = slides[0].querySelector('.book');
-      if (img) carousel.style.setProperty('--fr-image-h', img.getBoundingClientRect().height + 'px');
-    }
-    function update(animate) {
-      track.style.transition = animate === false ? 'none' : '';
-      track.style.transform = `translateX(${offsetFor(index)}px)`;
-      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    function update() {
+      slides.forEach((s, i) => {
+        const pos = Math.max(-2, Math.min(2, i - index));
+        s.dataset.pos = pos;
+        s.setAttribute('aria-hidden', Math.abs(pos) > 1 ? 'true' : 'false');
+      });
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
-      positionNav();
     }
     function goTo(i) { index = Math.max(0, Math.min(total - 1, i)); update(); }
-
     prevBtn.addEventListener('click', () => goTo(index - 1));
     nextBtn.addEventListener('click', () => goTo(index + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-    slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== index) goTo(i); }));
-    window.addEventListener('resize', () => update(false));
-
-    track.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startX = e.clientX;
-      startOffset = offsetFor(index);
-      track.style.transition = 'none';
-      track.setPointerCapture(e.pointerId);
+    // A side cover comes forward when clicked; the front cover opens the PDF.
+    slides.forEach((s, i) => s.addEventListener('click', (e) => {
+      if (i !== index) { e.preventDefault(); goTo(i); }
+    }, true));
+    let startX = null;
+    carousel.addEventListener('pointerdown', e => { startX = e.clientX; });
+    carousel.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (dx < -50) goTo(index + 1); else if (dx > 50) goTo(index - 1);
     });
-    track.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      track.style.transform = `translateX(${startOffset + dx}px)`;
-    });
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.clientX - startX;
-      const slideWidth = slides[0].getBoundingClientRect().width;
-      if (Math.abs(dx) > slideWidth * 0.18) goTo(index + (dx < 0 ? 1 : -1));
-      else update();
-    }
-    track.addEventListener('pointerup', endDrag);
-    track.addEventListener('pointercancel', endDrag);
-
-    update(false);
+    update();
   })();
 
   // ---- 3. Subtle 3D tilt on card hover (elements with .tilt-card), desktop only ----
