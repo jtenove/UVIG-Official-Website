@@ -413,6 +413,22 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     });
   })();
 
+
+  // ---- 1c. Mark a section as "in" once it is mostly on screen (drives the delayed, staggered fade-ins) ----
+  (function () {
+    if (!document.body.classList.contains('page-home') || !('IntersectionObserver' in window)) return;
+    const snap = document.documentElement.classList.contains('snap-home');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        const on = en.intersectionRatio >= (snap ? 0.72 : 0.3);
+        const off = en.intersectionRatio < (snap ? 0.25 : 0.02);
+        if (on) en.target.setAttribute('data-in', '');
+        else if (off) en.target.removeAttribute('data-in');
+      });
+    }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
+    document.querySelectorAll('.page-home > section').forEach(sec => io.observe(sec));
+  })();
+
   // ---- 2. Animated number counters (elements with data-counter="130") ----
   (function () {
     const counters = document.querySelectorAll('[data-counter]');
