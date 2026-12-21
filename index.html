@@ -95,6 +95,22 @@
     </div>
   </section>
 
+  <!-- Recent Events -->
+  <section id="recent-events">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-content="home.recent.heading">Recent Events</h2>
+        <span class="section-note"><a href="events.html#past">View all →</a></span>
+      </div>
+      <div class="re-carousel reveal" id="reCarousel">
+        <div class="re-track" id="reTrack"></div>
+        <button class="fr-nav re-next" id="reNext" aria-label="Next event">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- What is UVIG -->
   <section id="about">
     <div class="wrap">
@@ -263,6 +279,55 @@ UVIG_READY(function () {
     function next(){ show(current + 1); }
 
     setInterval(next, 6000);
+  })();
+
+
+  // ---- Recent events carousel: the latest event in focus, the next two faded, forward arrow only ----
+  (function(){
+    const track = document.getElementById('reTrack');
+    if (!track) return;
+    const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date());
+    const recent = UVIG_UPCOMING
+      .filter(ev => ev.status === 'confirmed' && ev.isoDate < todayISO)
+      .sort((a, b) => b.isoDate.localeCompare(a.isoDate))
+      .map(ev => ({
+        title: ev.title, date: ev.dateDisplay + ', 2026',
+        img: (ev.pastPhotos && ev.pastPhotos[0]) || ev.flyer || ''
+      }))
+      .concat(UVIG_PAST.map(ev => ({ title: ev.title, date: ev.dateDisplay, img: (ev.photos && ev.photos[0]) || '' })))
+      .slice(0, 8);
+    if (!recent.length) { document.getElementById('recent-events').style.display = 'none'; return; }
+    track.innerHTML = recent.map(ev => `
+      <a class="re-slide" href="events.html#past">
+        <span class="re-media${/flyer/i.test(ev.img) ? ' is-flyer' : ''}">${ev.img
+          ? `<img src="${ev.img}" alt="" loading="lazy">`
+          : `<span class="re-date-tile">${ev.date.replace(/,\s*\d{4}$/, '')}</span>`}</span>
+        <span class="re-text"><span class="re-title">${ev.title}</span><span class="re-meta">${ev.date}</span></span>
+      </a>`).join('');
+    const slides = [...track.children];
+    const nextBtn = document.getElementById('reNext');
+    const carousel = document.getElementById('reCarousel');
+    const total = slides.length;
+    let index = 0, startX = null;
+    function update() {
+      const w = slides[0].getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const perView = window.innerWidth <= 640 ? 1.5 : 3;
+      const maxShift = Math.max(0, total - Math.floor(perView));
+      track.style.transform = `translateX(${-Math.min(index, maxShift) * (w + gap)}px)`;
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      nextBtn.disabled = index >= total - 1;
+    }
+    nextBtn.addEventListener('click', () => { index = Math.min(total - 1, index + 1); update(); });
+    carousel.addEventListener('pointerdown', e => { startX = e.clientX; });
+    carousel.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (dx < -40) { index = Math.min(total - 1, index + 1); update(); }
+      else if (dx > 40) { index = Math.max(0, index - 1); update(); }
+    });
+    window.addEventListener('resize', update);
+    update();
   })();
 
   // ---- Upcoming events: single poster banner (next confirmed, not-yet-happened event) ----

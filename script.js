@@ -209,7 +209,7 @@ const CAL_ICON_GOOGLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3"
 
 // One "Add to calendar" button; its menu offers Apple and Google with their logos.
 
-/* ---- Report "book": portrait cover on the front; on hover the cover swings open to the PDF's first page.
+/* ---- Report "book": portrait cover on the front; on hover the card flips 180° to the PDF's first content page.
    Uses r.coverArt (portrait cover image) when there is one, otherwise builds the cover from the landscape
    photo. r.pdfCover is the PDF's first page (shown underneath). The whole thing is one link to the PDF. ---- */
 function uvigBook(r) {
@@ -223,8 +223,10 @@ function uvigBook(r) {
          <span class="bk-date">${r.date || ''}</span>
        </span>`;
   return `<span class="book${r.pdfCover ? ' has-page' : ''}">
-      ${r.pdfCover ? `<span class="book-page"><img src="${r.pdfCover}" alt="" loading="lazy"></span>` : ''}
-      <span class="book-cover">${front}${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</span>
+      <span class="book-inner">
+        <span class="book-cover">${front}${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</span>
+        ${r.pdfCover ? `<span class="book-page"><img src="${r.pdfCover}" alt="" loading="lazy"></span>` : ''}
+      </span>
     </span>`;
 }
 
@@ -382,7 +384,12 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     if (!track || typeof UVIG_REPORTS === 'undefined') return;
     const reports = UVIG_REPORTS.filter(r => !r.pending);
     if (!reports.length) return;
-    // Newest first; a report marked "isNew" is the one the carousel opens on when covers don't all fit.
+    // A report marked "isNew" opens centered, with neighbours peeking in on both sides.
+    const newIdx = reports.findIndex(r => r.isNew);
+    if (newIdx > -1 && reports.length > 2) {
+      const [fresh] = reports.splice(newIdx, 1);
+      reports.splice(Math.floor((reports.length) / 2), 0, fresh);
+    }
     track.innerHTML = reports.map(r => `
       <div class="fr-slide">
         <a href="${r.pdf}" target="_blank" rel="noopener" class="rpt rpt-home" aria-label="Open ${r.title} (PDF)">
@@ -424,11 +431,7 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     }
     function update(animate) {
       track.style.transition = animate === false ? 'none' : '';
-      // When every cover fits on screen there is nothing to scroll.
-      const sw = slides[0].getBoundingClientRect().width, gp = parseFloat(getComputedStyle(track).gap) || 0;
-      const fits = total * sw + (total - 1) * gp <= carousel.getBoundingClientRect().width + 1;
-      carousel.classList.toggle('fr-fits', fits);
-      track.style.transform = fits ? 'none' : `translateX(${offsetFor(index)}px)`;
+      track.style.transform = `translateX(${offsetFor(index)}px)`;
       slides.forEach((s, i) => s.classList.toggle('active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = index === 0;

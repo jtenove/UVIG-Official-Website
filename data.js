@@ -220,6 +220,7 @@ const UVIG_REPORTS = [
     pdf: "report-consumer-staples-2026.pdf",
     cover: "report-cover-consumer-staples-2026.jpg",
     pdfCover: "report-page-consumer-staples-2026.jpg",
+    coverArt: "report-art-consumer-staples-2026.jpg",
     isNew: true
   },
   {
@@ -252,7 +253,8 @@ const UVIG_REPORTS = [
     blurb: "The $13.66T consumer discretionary market: digitization and sustainability. Covers Amazon, McDonald's, Nike and Tesla.",
     pdf: "report-consumer-discretionary-2025.pdf",
     cover: "report-cover-consumer-discretionary-2025.jpg",
-    pdfCover: "report-page-consumer-discretionary-2025.jpg"
+    pdfCover: "report-page-consumer-discretionary-2025.jpg",
+    coverArt: "report-art-consumer-discretionary-2025.jpg"
   }
 ];
 
