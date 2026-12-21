@@ -433,6 +433,23 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     document.querySelectorAll('.page-home > section').forEach(sec => io.observe(sec));
   })();
 
+
+  // ---- 1d. Our Community (phone/tablet): mark the card in focus while swiping ----
+  (function () {
+    const grid = document.querySelector('.comm-grid');
+    if (!grid) return;
+    const cards = [...grid.children];
+    function mark() {
+      if (!window.matchMedia('(max-width:860px)').matches) { cards.forEach(c => c.classList.remove('is-active')); return; }
+      const left = grid.scrollLeft; let best = 0, bd = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - grid.offsetLeft - 20 - left); if (d < bd) { bd = d; best = i; } });
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === best));
+    }
+    grid.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  })();
+
   // ---- 2. Animated number counters (elements with data-counter="130") ----
   (function () {
     const counters = document.querySelectorAll('[data-counter]');
