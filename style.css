@@ -1716,7 +1716,6 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
 /* v3 fixes */
 #past .ev-media, #firms .ev-media{aspect-ratio:16 / 10;}
 #past .ev-media img[src*="wm-poster"]{object-position:left center;}
-@media (min-width:861px){ .report-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2, minmax(0, 1fr));} }
 .split-banner-text h2{max-width:20ch;}
 
 @media (max-width:640px){
@@ -1789,3 +1788,51 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
   background:var(--white); border:1px solid var(--line); border-radius:var(--r-lg); padding:40px 48px; align-items:center;
 }
 @media (max-width:860px){ #about .about-wrap{padding:28px 24px;} }
+
+/* ============================================================
+   Research covers: portrait "book" that opens to the PDF's first
+   page on hover; the whole card opens the PDF on click.
+   ============================================================ */
+.report-grid{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:40px 28px;}
+@media (max-width:1000px){ .report-grid{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+@media (max-width:520px){ .report-grid{grid-template-columns:minmax(0, 1fr); max-width:340px; margin-left:auto; margin-right:auto;} }
+
+.rpt{display:flex; flex-direction:column; gap:18px; text-decoration:none; color:inherit;}
+.rpt-text{display:flex; flex-direction:column; gap:6px;}
+.rpt-meta{font-size:var(--fs-small); color:var(--graphite);}
+.rpt-title{font-family:var(--serif); font-weight:600; font-size:var(--fs-h3); line-height:1.25; color:var(--navy-900);}
+.rpt-blurb{font-size:var(--fs-small); line-height:1.55; color:var(--graphite); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;}
+.rpt-cta{align-self:flex-start; margin-top:4px; font-size:var(--fs-small); font-weight:500; color:var(--navy-900); border-bottom:1.5px solid var(--brass);}
+.rpt-cta::after{content:" \2192";}
+.rpt-home .rpt-text{gap:4px;}
+
+.book{position:relative; display:block; width:100%; aspect-ratio:3 / 4; perspective:1500px; container-type:inline-size;}
+.book-page, .book-cover{position:absolute; inset:0; border-radius:4px 10px 10px 4px; overflow:hidden; background:#0B1D3A; box-shadow:0 2px 4px rgba(10,31,61,.12), 0 14px 32px rgba(10,31,61,.18);}
+.book-page img, .book-cover > img{display:block; width:100%; height:100%; object-fit:cover;}
+.book-cover{transform-origin:left center; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:transform .8s cubic-bezier(.3,.1,.2,1), box-shadow .8s ease; will-change:transform;}
+.book-cover::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(255,255,255,.07) 3.5%, rgba(0,0,0,0) 9%);}
+.book.has-page .book-cover{box-shadow:0 14px 32px rgba(10,31,61,.18);}
+.rpt:hover .book.has-page .book-cover, .rpt:focus-visible .book.has-page .book-cover{transform:rotateY(-158deg); box-shadow:none;}
+.rpt:focus-visible{outline:2px solid var(--navy-600); outline-offset:6px; border-radius:6px;}
+@media (prefers-reduced-motion: reduce){ .book-cover{transition:none;} }
+
+/* Cover built from a landscape photo until a portrait cover is uploaded */
+.bk-art{position:absolute; inset:0; display:flex; flex-direction:column; background:#0B1D3A; color:#fff;}
+.bk-top{flex:0 0 42%; padding:9cqw 8cqw 0; display:flex; flex-direction:column;}
+.bk-brand{font:600 2.7cqw/1 var(--sans); letter-spacing:.28em; opacity:.92;}
+.bk-rule{width:12cqw; height:.55cqw; background:#fff; margin:8cqw 0 4.5cqw;}
+.bk-title{font:600 9cqw/1.07 var(--serif); letter-spacing:-.005em;}
+.bk-photo{flex:1; background-size:cover; background-position:center;}
+.bk-date{position:absolute; left:8cqw; bottom:6cqw; font:500 2.6cqw/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.6);}
+.book .new-sticker{top:5cqw; left:-1.5cqw; z-index:3;}
+
+/* Home carousel: covers side by side; arrows only appear when they don't all fit */
+.fr-slide{flex:0 0 calc((100% - 3 * 18px) / 4); opacity:1; filter:none;}
+.fr-slide .rpt-home{height:100%;}
+.fr-carousel.fr-fits .fr-nav, .fr-carousel.fr-fits .fr-dots{display:none;}
+@media (max-width:1000px){ .fr-slide{flex-basis:44%;} }
+@media (max-width:640px){ .fr-slide{flex-basis:62%;} .fr-slide:not(.active){opacity:.55;} }
+
+.book .new-sticker{left:0; border-radius:0 6px 6px 0;}
+.rpt-title + .rpt-meta{margin-top:-2px;}
+.fr-carousel.fr-fits{overflow:visible;} .fr-carousel.fr-fits .fr-track{padding:4px 0 0; cursor:default;}

@@ -208,6 +208,26 @@ const CAL_ICON_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="
 const CAL_ICON_GOOGLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff" stroke="#DADCE0"/><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3z" fill="#4285F4"/><path d="M21 18a3 3 0 0 1-3 3h-3v-5h6z" fill="#34A853"/><path d="M3 18a3 3 0 0 0 3 3h3v-5H3z" fill="#FBBC04"/><text x="12" y="16.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Arial,sans-serif" fill="#4285F4">31</text></svg>';
 
 // One "Add to calendar" button; its menu offers Apple and Google with their logos.
+
+/* ---- Report "book": portrait cover on the front; on hover the cover swings open to the PDF's first page.
+   Uses r.coverArt (portrait cover image) when there is one, otherwise builds the cover from the landscape
+   photo. r.pdfCover is the PDF's first page (shown underneath). The whole thing is one link to the PDF. ---- */
+function uvigBook(r) {
+  const sector = r.sector || (r.title || '').replace(/^Sector Report:\s*/, '');
+  const front = r.coverArt
+    ? `<img src="${r.coverArt}" alt="${r.title} cover" loading="lazy">`
+    : `<span class="bk-art">
+         <span class="bk-top"><span class="bk-brand">UVIC INVESTMENT GROUP</span><span class="bk-rule"></span>
+           <span class="bk-title">${sector} Industry Report</span></span>
+         <span class="bk-photo" style="background-image:url('${r.cover || ''}')"></span>
+         <span class="bk-date">${r.date || ''}</span>
+       </span>`;
+  return `<span class="book${r.pdfCover ? ' has-page' : ''}">
+      ${r.pdfCover ? `<span class="book-page"><img src="${r.pdfCover}" alt="" loading="lazy"></span>` : ''}
+      <span class="book-cover">${front}${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</span>
+    </span>`;
+}
+
 function renderCalDropdown(eventId) {
   return `
     <div class="cal-dropdown cal-pill">
@@ -362,24 +382,16 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     if (!track || typeof UVIG_REPORTS === 'undefined') return;
     const reports = UVIG_REPORTS.filter(r => !r.pending);
     if (!reports.length) return;
-    // A report marked "isNew" opens centered, with neighbours peeking in on both sides.
-    const newIdx = reports.findIndex(r => r.isNew);
-    if (newIdx > -1 && reports.length > 2) {
-      const [fresh] = reports.splice(newIdx, 1);
-      reports.splice(Math.floor((reports.length) / 2), 0, fresh);
-    }
-
+    // Newest first; a report marked "isNew" is the one the carousel opens on when covers don't all fit.
     track.innerHTML = reports.map(r => `
       <div class="fr-slide">
-        <div class="featured-research-card">
-          <div class="fr-image" style="background-image:url('${r.cover}');">${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</div>
-          <div class="fr-body">
-            ${r.date ? `<span class="report-date fr-date">${r.date}</span>` : ''}
-            <h3>${r.title}</h3>
-            <p>${r.blurb}</p>
-            <a href="${r.pdf}" target="_blank" class="read-link">Read the full report (PDF) →</a>
-          </div>
-        </div>
+        <a href="${r.pdf}" target="_blank" rel="noopener" class="rpt rpt-home" aria-label="Open ${r.title} (PDF)">
+          ${uvigBook(r)}
+          <span class="rpt-text">
+            <span class="rpt-meta">${r.sector || ''}${r.date ? ' · ' + r.date : ''}</span>
+            <span class="rpt-cta">Read report</span>
+          </span>
+        </a>
       </div>
     `).join('');
 
@@ -407,12 +419,16 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     // Nav arrows are centered on the image's actual rendered height (it scales
     // with card width via aspect-ratio, so this is re-measured on every resize).
     function positionNav() {
-      const img = slides[0].querySelector('.fr-image');
+      const img = slides[0].querySelector('.book');
       if (img) carousel.style.setProperty('--fr-image-h', img.getBoundingClientRect().height + 'px');
     }
     function update(animate) {
       track.style.transition = animate === false ? 'none' : '';
-      track.style.transform = `translateX(${offsetFor(index)}px)`;
+      // When every cover fits on screen there is nothing to scroll.
+      const sw = slides[0].getBoundingClientRect().width, gp = parseFloat(getComputedStyle(track).gap) || 0;
+      const fits = total * sw + (total - 1) * gp <= carousel.getBoundingClientRect().width + 1;
+      carousel.classList.toggle('fr-fits', fits);
+      track.style.transform = fits ? 'none' : `translateX(${offsetFor(index)}px)`;
       slides.forEach((s, i) => s.classList.toggle('active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = index === 0;

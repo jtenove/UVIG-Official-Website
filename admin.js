@@ -266,7 +266,9 @@
           { name: 'authors', label: 'Authors', type: 'text', wide: true, required: function (r) { return !r.pending; }, showIf: function (r) { return !r.pending; } },
           { name: 'blurb', label: 'Summary', type: 'textarea', wide: true, required: function (r) { return !r.pending; }, showIf: function (r) { return !r.pending; } },
           { name: 'pdf', label: 'Report PDF', type: 'file', accept: 'application/pdf', wide: true, required: function (r) { return !r.pending; }, showIf: function (r) { return !r.pending; } },
-          { name: 'cover', label: 'Cover image', type: 'image', wide: true, required: function (r) { return !r.pending; }, showIf: function (r) { return !r.pending; } }
+          { name: 'coverArt', label: 'Cover (portrait, shown on the card)', type: 'image', showIf: function (r) { return !r.pending; } },
+          { name: 'pdfCover', label: 'PDF first page (shown when the card flips)', type: 'image', showIf: function (r) { return !r.pending; } },
+          { name: 'cover', label: 'Landscape photo (fallback)', type: 'image', wide: true, required: function (r) { return !r.pending; }, showIf: function (r) { return !r.pending; } }
         ] } } },
 
     { key: 'team', group: 'Content', title: 'Team', icon: 'people', view: 'team.html',
