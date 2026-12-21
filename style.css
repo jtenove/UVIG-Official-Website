@@ -1945,22 +1945,32 @@ body{overflow-x:clip;}
    snaps section to section; each one fades in as it arrives and
    fades out as it leaves.
    ============================================================ */
-@media (min-width:1025px) and (min-height:640px) and (hover:hover) and (prefers-reduced-motion:no-preference){
-  html.snap-home{scroll-snap-type:y proximity; scroll-padding-top:0;}
-  .snap-home .page-home > section:not([hidden]), .snap-home .page-home > footer{scroll-snap-align:start;}
-  .snap-home .page-home > section:not(.hero-carousel){
+  html.snap-desktop{scroll-snap-type:y proximity; scroll-padding-top:0;}
+  .snap-desktop .page-home > section:not([hidden]), .snap-desktop .page-home > footer{scroll-snap-align:start;}
+  .snap-desktop .page-home > section:not(.hero-carousel){
     min-height:100vh; padding:96px 0 48px; display:flex; flex-direction:column; justify-content:center;
   }
-  .snap-home .page-home > section:not(.hero-carousel) > *{
+  .snap-desktop .page-home > section:not(.hero-carousel) > *{
     opacity:var(--vis, 0); transform:translateY(calc((1 - var(--vis, 0)) * 36px)); will-change:opacity, transform;
   }
-  .snap-home .page-home > section > .wrap{width:100%;}
-  .snap-home .page-home > section.band-section{padding-bottom:48px;}
-  .snap-home .page-home > footer{scroll-snap-align:end; min-height:0;}
+  .snap-desktop .page-home > section > .wrap{width:100%;}
+  .snap-desktop .page-home > section.band-section{padding-bottom:48px;}
+  .snap-desktop .page-home > footer{scroll-snap-align:end; min-height:0;}
   /* the section fade replaces the per-element reveals here */
-  .snap-home .page-home .reveal, .snap-home .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
-  .snap-home .page-home .puzzle-promo .pp-inner{padding:0;}
-}
+  .snap-desktop .page-home .reveal, .snap-desktop .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
+
+  html.snap-touch{scroll-snap-type:y proximity;}
+  .snap-touch .page-home > section:not(.hero-carousel), .snap-touch .page-home > footer{scroll-snap-align:start;}
+  .snap-touch .page-home > footer{scroll-snap-align:end;}
+  .snap-touch .page-home > section:not(.hero-carousel){
+    min-height:100svh; padding:84px 0 40px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .snap-touch .page-home > section:not(.hero-carousel) > *{
+    opacity:var(--vis, 0); transform:translateY(calc((1 - var(--vis, 0)) * 28px)); will-change:opacity, transform;
+  }
+  .snap-touch .page-home > section > .wrap{width:100%;}
+  .snap-touch .page-home > section.band-section{padding:84px 0 40px;}
+  .snap-touch .page-home .reveal, .snap-touch .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
 
 /* ============================================================
    Our Community: three image cards, each with a live metric

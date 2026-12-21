@@ -349,15 +349,16 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
   // ---- 1b. Home on desktop: section-by-section scrolling with a fade between screens ----
   (function () {
     if (!document.body.classList.contains('page-home')) return;
-    const mq = window.matchMedia('(min-width:1025px) and (min-height:640px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
-    if (!mq.matches || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('snap-home');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const isDesktop = window.matchMedia('(min-width:1025px) and (min-height:640px) and (hover:hover)').matches;
+    document.documentElement.classList.add('snap-home', isDesktop ? 'snap-desktop' : 'snap-touch');
     const secs = [...document.querySelectorAll('.page-home > section:not(.hero-carousel)')];
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
-        // fully visible = 1; fades to 0 as less than ~35% of the screen shows it
-        en.target.style.setProperty('--vis', clamp((en.intersectionRatio - 0.3) / 0.45).toFixed(3));
+        // fully visible = 1; fades to 0 as less than ~35% of the screen shows it (tall sections are judged against what can fit)
+        const max = Math.min(1, window.innerHeight / Math.max(1, en.boundingClientRect.height));
+        en.target.style.setProperty('--vis', clamp((en.intersectionRatio / max - 0.3) / 0.45).toFixed(3));
       });
     }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
     secs.forEach(sec => { sec.style.setProperty('--vis', '0'); io.observe(sec); });
@@ -393,6 +394,7 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
       const next = Math.max(0, Math.min(pts.length - 1, cur + dir));
       glide(pts[next]);
     }
+    if (!isDesktop) return;
     window.addEventListener('wheel', (e) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (e.target.closest && e.target.closest('.fr-carousel, .re-carousel, input, textarea, select')) { if (Math.abs(e.deltaX) > 0) return; }
@@ -420,8 +422,10 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     const snap = document.documentElement.classList.contains('snap-home');
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
-        const on = en.intersectionRatio >= (snap ? 0.72 : 0.3);
-        const off = en.intersectionRatio < (snap ? 0.25 : 0.02);
+        const max = snap ? Math.min(1, window.innerHeight / Math.max(1, en.boundingClientRect.height)) : 1;
+        const r = en.intersectionRatio / max;
+        const on = r >= (snap ? 0.72 : 0.3);
+        const off = r < (snap ? 0.25 : 0.02);
         if (on) en.target.setAttribute('data-in', '');
         else if (off) en.target.removeAttribute('data-in');
       });
