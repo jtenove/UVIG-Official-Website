@@ -230,7 +230,8 @@ const UVIG_REPORTS = [
     blurb: "Healthcare growth drivers: AI in clinical care and an aging population. Covers J&J, Roche, UnitedHealth and Medtronic.",
     pdf: "report-healthcare-2025.pdf",
     cover: "report-cover-healthcare-2025.jpg",
-    pdfCover: "report-page-healthcare-2025.jpg"
+    pdfCover: "report-page-healthcare-2025.jpg",
+    coverArt: "report-art-healthcare-2025.jpg"
   },
   {
     title: "Sector Report: Transportation",
