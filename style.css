@@ -1959,18 +1959,6 @@ body{overflow-x:clip;}
   /* the section fade replaces the per-element reveals here */
   .snap-desktop .page-home .reveal, .snap-desktop .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
 
-  html.snap-touch{scroll-snap-type:y proximity;}
-  .snap-touch .page-home > section:not(.hero-carousel), .snap-touch .page-home > footer{scroll-snap-align:start;}
-  .snap-touch .page-home > footer{scroll-snap-align:end;}
-  .snap-touch .page-home > section:not(.hero-carousel){
-    min-height:100svh; padding:84px 0 40px; display:flex; flex-direction:column; justify-content:center;
-  }
-  .snap-touch .page-home > section:not(.hero-carousel) > *{
-    opacity:var(--vis, 0); transform:translateY(calc((1 - var(--vis, 0)) * 28px)); will-change:opacity, transform;
-  }
-  .snap-touch .page-home > section > .wrap{width:100%;}
-  .snap-touch .page-home > section.band-section{padding:84px 0 40px;}
-  .snap-touch .page-home .reveal, .snap-touch .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
 
 /* ============================================================
    Our Community: three image cards, each with a live metric
@@ -2014,3 +2002,4 @@ section[data-in] .fx-stagger > *:nth-child(4){transition-delay:1.1s;}
   .fx-stagger.comm-grid > *{opacity:.45;}
   section[data-in] .fx-stagger.comm-grid > *.is-active{opacity:1;}
 }
+
