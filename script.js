@@ -350,8 +350,10 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
   (function () {
     if (!document.body.classList.contains('page-home')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    // Laptop/desktop only. Phones and tablets scroll normally.
     const isDesktop = window.matchMedia('(min-width:1025px) and (min-height:640px) and (hover:hover)').matches;
-    document.documentElement.classList.add('snap-home', isDesktop ? 'snap-desktop' : 'snap-touch');
+    if (!isDesktop) return;
+    document.documentElement.classList.add('snap-home', 'snap-desktop');
     const secs = [...document.querySelectorAll('.page-home > section:not(.hero-carousel)')];
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const io = new IntersectionObserver((entries) => {
