@@ -57,7 +57,11 @@
 
   <section>
     <div class="wrap">
-      <div class="leadership-band reveal" id="presidentsBand"></div>
+      <div class="team-presidents" id="presidents">
+        <h2 class="team-sticky">Presidents</h2>
+        <div class="leadership-band reveal" id="presidentsBand"></div>
+        <div class="team-grid team-presidents-grid" id="presidentsGrid"></div>
+      </div>
 
       <div class="team-tabs" id="teamTabs">
         <button class="team-tab active" data-panel="board">Board of Directors</button>
@@ -68,20 +72,24 @@
       </div>
 
       <div class="team-panel active" data-panel="board" id="board">
+        <h2 class="team-sticky">Board of Directors</h2>
         <p class="team-desc" data-content="team.board.description">Governance, mentorship and continuity from alumni and industry professionals.</p>
         <div class="team-grid team-grid-board" id="boardGrid"></div>
       </div>
       <div class="team-panel" data-panel="external" id="external">
+        <h2 class="team-sticky">External Team</h2>
         <p class="team-desc" data-content="team.external.description">Speaker events, partnerships, marketing and club relations.</p>
         <div id="externalFeatured"></div>
         <div class="team-grid" id="externalGrid"></div>
       </div>
       <div class="team-panel" data-panel="internal" id="internal">
+        <h2 class="team-sticky">Internal Team</h2>
         <p class="team-desc" data-content="team.internal.description">Sector research, analyst training and our equity research pipeline.</p>
         <div id="internalFeatured"></div>
         <div class="team-grid" id="internalGrid"></div>
       </div>
       <div class="team-panel" data-panel="members" id="members">
+        <h2 class="team-sticky">Members</h2>
         <p class="team-desc" data-content="team.members.description">The club itself: an active community across every year and faculty.</p>
         <div class="members-copy">
           <p data-content="team.members.paragraph1">Beyond the executive team, UVIG is 130+ members strong across every year and faculty: analysts contributing to equity reports, delegates preparing for case competitions, and students who come out for the speaker series and socials.</p>
@@ -166,6 +174,7 @@ UVIG_READY(function () {
     document.getElementById(gridId).innerHTML = rest.map(p => memberCard(p, `${p.major} · ${p.year}`, false)).join('');
   }
 
+  document.getElementById('presidentsGrid').innerHTML = UVIG_TEAM.presidents.map(p => memberCard(p, `${p.major} · ${p.year}`, false)).join('');
   document.getElementById('boardGrid').innerHTML = UVIG_TEAM.board.map(p => memberCard(p, p.firm, false)).join('');
   renderOperational('externalFeatured', 'externalGrid', UVIG_TEAM.external);
   renderOperational('internalFeatured', 'internalGrid', UVIG_TEAM.internal);
