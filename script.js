@@ -345,6 +345,74 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     reveals.forEach(el => observer.observe(el));
   })();
 
+
+  // ---- 1b. Home on desktop: section-by-section scrolling with a fade between screens ----
+  (function () {
+    if (!document.body.classList.contains('page-home')) return;
+    const mq = window.matchMedia('(min-width:1025px) and (min-height:640px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+    if (!mq.matches || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('snap-home');
+    const secs = [...document.querySelectorAll('.page-home > section:not(.hero-carousel)')];
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        // fully visible = 1; fades to 0 as less than ~35% of the screen shows it
+        en.target.style.setProperty('--vis', clamp((en.intersectionRatio - 0.3) / 0.45).toFixed(3));
+      });
+    }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
+    secs.forEach(sec => { sec.style.setProperty('--vis', '0'); io.observe(sec); });
+
+    // One wheel gesture / key press = one screen. A gentle eased glide lands exactly on the next section.
+    const stops = () => {
+      const tops = [...document.querySelectorAll('.page-home > section')]
+        .filter(el => getComputedStyle(el).display !== 'none')
+        .map(el => Math.round(el.getBoundingClientRect().top + window.scrollY));
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return [...new Set([...tops.filter(t => t < max - 4), max])].sort((a, b) => a - b);
+    };
+    let animating = false, lastWheel = 0, raf = 0;
+    function glide(to) {
+      const from = window.scrollY, dist = to - from, dur = Math.min(1100, 650 + Math.abs(dist) * 0.25);
+      if (Math.abs(dist) < 2) return;
+      animating = true;
+      document.documentElement.style.scrollSnapType = 'none';
+      const t0 = performance.now();
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      cancelAnimationFrame(raf);
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        window.scrollTo({ top: from + dist * ease(t), behavior: 'instant' });
+        if (t < 1) raf = requestAnimationFrame(step);
+        else { animating = false; document.documentElement.style.scrollSnapType = ''; }
+      })(t0);
+    }
+    function move(dir) {
+      const pts = stops(), y = window.scrollY;
+      let cur = 0;
+      pts.forEach((p, i) => { if (Math.abs(p - y) < Math.abs(pts[cur] - y)) cur = i; });
+      const next = Math.max(0, Math.min(pts.length - 1, cur + dir));
+      glide(pts[next]);
+    }
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (e.target.closest && e.target.closest('.fr-carousel, .re-carousel, input, textarea, select')) { if (Math.abs(e.deltaX) > 0) return; }
+      e.preventDefault();
+      const now = performance.now();
+      const fresh = now - lastWheel > 140;   // a new gesture, not the tail of trackpad momentum
+      lastWheel = now;
+      if (animating || !fresh) return;
+      move(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((e.target.tagName || ''))) return;
+      const down = ['PageDown', 'ArrowDown', ' '].includes(e.key) && !e.shiftKey, up = ['PageUp', 'ArrowUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+      if (!down && !up && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      if (animating) return;
+      if (e.key === 'Home') glide(0); else if (e.key === 'End') glide(document.documentElement.scrollHeight - window.innerHeight); else move(down ? 1 : -1);
+    });
+  })();
+
   // ---- 2. Animated number counters (elements with data-counter="130") ----
   (function () {
     const counters = document.querySelectorAll('[data-counter]');

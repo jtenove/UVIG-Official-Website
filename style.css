@@ -1905,3 +1905,59 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
 
 /* Sticky elements (header, team group headers) need body not to be a scroll container: clip instead of hide */
 body{overflow-x:clip;}
+
+/* ============================================================
+   Report covers as printed reports: a fine border, stacked page
+   edges on the right and bottom, a hinged spine, soft shadows.
+   ============================================================ */
+.book-cover, .book-page{
+  border:1px solid rgba(10,31,61,.28);
+  border-radius:3px 7px 7px 3px;
+  box-shadow:
+    1px 1px 0 #fff, 2px 2px 0 #cfd6e1, 3px 3px 0 #fff, 4px 4px 0 #c3ccd9,   /* stacked page edges */
+    0 3px 6px rgba(10,31,61,.10), 0 18px 34px rgba(10,31,61,.16);
+}
+.book-cover::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.30) 0, rgba(0,0,0,.10) 1.6%, rgba(255,255,255,.14) 2.6%, rgba(0,0,0,0) 6%),   /* hinge + crease */
+    linear-gradient(180deg, rgba(255,255,255,.05) 0, rgba(255,255,255,0) 40%);
+}
+.book-page{border-radius:7px 3px 3px 7px;}
+.book-page::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(270deg, rgba(10,31,61,.18) 0, rgba(10,31,61,0) 7%);}
+.book{margin-bottom:6px;}
+
+/* Featured Research: neighbours sit beside the front cover, faded, not behind it */
+.fr-slide[data-pos="-1"], .fr-slide[data-pos="1"]{opacity:.5; filter:saturate(.7); z-index:1;}
+.fr-slide[data-pos="-1"]{transform:translateX(calc(-50% - 104%)) scale(.84);}
+.fr-slide[data-pos="1"]{transform:translateX(calc(-50% + 104%)) scale(.84);}
+.fr-slide[data-pos="-2"]{transform:translateX(calc(-50% - 140%)) scale(.7);}
+.fr-slide[data-pos="2"]{transform:translateX(calc(-50% + 140%)) scale(.7);}
+.fr-prev{left:max(8px, calc(50% - var(--fr-w) * 2.2));}
+.fr-next{right:max(8px, calc(50% - var(--fr-w) * 2.2));}
+@media (max-width:640px){
+  .fr-slide[data-pos="-1"]{transform:translateX(calc(-50% - 112%)) scale(.84);}
+  .fr-slide[data-pos="1"]{transform:translateX(calc(-50% + 112%)) scale(.84);}
+}
+
+/* ============================================================
+   Home on desktop: every section is its own screen. Scrolling
+   snaps section to section; each one fades in as it arrives and
+   fades out as it leaves.
+   ============================================================ */
+@media (min-width:1025px) and (min-height:640px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  html.snap-home{scroll-snap-type:y proximity; scroll-padding-top:0;}
+  .snap-home .page-home > section:not([hidden]), .snap-home .page-home > footer{scroll-snap-align:start;}
+  .snap-home .page-home > section:not(.hero-carousel){
+    min-height:100vh; padding:96px 0 48px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .snap-home .page-home > section:not(.hero-carousel) > *{
+    opacity:var(--vis, 0); transform:translateY(calc((1 - var(--vis, 0)) * 36px)); will-change:opacity, transform;
+  }
+  .snap-home .page-home > section > .wrap{width:100%;}
+  .snap-home .page-home > section.band-section{padding-bottom:48px;}
+  .snap-home .page-home > footer{scroll-snap-align:end; min-height:0;}
+  /* the section fade replaces the per-element reveals here */
+  .snap-home .page-home .reveal, .snap-home .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
+  .snap-home .page-home .puzzle-promo .pp-inner{padding:0;}
+}
