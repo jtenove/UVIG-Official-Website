@@ -1771,3 +1771,9 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
 .masthead-home .primary-nav, .masthead-home .header-actions-mobile{transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;}
 .masthead-home:not(.scrolled) .primary-nav, .masthead-home:not(.scrolled) .header-actions-mobile{opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;}
 .success-screen .btn{margin-top:28px;}
+
+/* Home hero photos: soft darkening behind the title and buttons so they stay readable on bright skies and snow */
+.hero-carousel::before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(6,14,28,.55) 0%, rgba(6,14,28,0) 100%);}
+.hero-carousel .hero-actions .btn-ghost{background:rgba(6,14,28,.32);}
+.hero-carousel .hero-actions .btn-ghost:hover{background:var(--white);}
