@@ -208,6 +208,28 @@ const CAL_ICON_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="
 const CAL_ICON_GOOGLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff" stroke="#DADCE0"/><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3z" fill="#4285F4"/><path d="M21 18a3 3 0 0 1-3 3h-3v-5h6z" fill="#34A853"/><path d="M3 18a3 3 0 0 0 3 3h3v-5H3z" fill="#FBBC04"/><text x="12" y="16.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Arial,sans-serif" fill="#4285F4">31</text></svg>';
 
 // One "Add to calendar" button; its menu offers Apple and Google with their logos.
+
+/* ---- Report "book": portrait cover on the front; on hover the card flips 180° to the PDF's first content page.
+   Uses r.coverArt (portrait cover image) when there is one, otherwise builds the cover from the landscape
+   photo. r.pdfCover is the PDF's first page (shown underneath). The whole thing is one link to the PDF. ---- */
+function uvigBook(r) {
+  const sector = r.sector || (r.title || '').replace(/^Sector Report:\s*/, '');
+  const front = r.coverArt
+    ? `<img src="${r.coverArt}" alt="${r.title} cover" loading="lazy">`
+    : `<span class="bk-art">
+         <span class="bk-top"><span class="bk-brand">UVIC INVESTMENT GROUP</span><span class="bk-rule"></span>
+           <span class="bk-title">${sector} Industry Report</span></span>
+         <span class="bk-photo" style="background-image:url('${r.cover || ''}')"></span>
+         <span class="bk-date">${r.date || ''}</span>
+       </span>`;
+  return `<span class="book${r.pdfCover ? ' has-page' : ''}">
+      <span class="book-inner">
+        <span class="book-cover">${front}${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</span>
+        ${r.pdfCover ? `<span class="book-page"><img src="${r.pdfCover}" alt="" loading="lazy"></span>` : ''}
+      </span>
+    </span>`;
+}
+
 function renderCalDropdown(eventId) {
   return `
     <div class="cal-dropdown cal-pill">
@@ -356,29 +378,26 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     counters.forEach(el => observer.observe(el));
   })();
 
-  // ---- 2b. Featured Research carousel (home page only): swipeable, arrows + dots ----
+  // ---- 2b. Featured Research (home): cover-flow. The newest report sits in front, its neighbours slightly
+  //          behind on either side; only three are ever visible. Click a side cover to bring it forward. ----
   (function () {
     const track = document.getElementById('frTrack');
     if (!track || typeof UVIG_REPORTS === 'undefined') return;
     const reports = UVIG_REPORTS.filter(r => !r.pending);
     if (!reports.length) return;
-    // A report marked "isNew" opens centered, with neighbours peeking in on both sides.
     const newIdx = reports.findIndex(r => r.isNew);
     if (newIdx > -1 && reports.length > 2) {
       const [fresh] = reports.splice(newIdx, 1);
-      reports.splice(Math.floor((reports.length) / 2), 0, fresh);
+      reports.splice(Math.floor(reports.length / 2), 0, fresh);
     }
-
     track.innerHTML = reports.map(r => `
       <div class="fr-slide">
-        <div class="featured-research-card">
-          <div class="fr-image" style="background-image:url('${r.cover}');">${r.isNew ? '<span class="new-sticker">NEW</span>' : ''}</div>
-          <div class="fr-body">
-            ${r.date ? `<span class="report-date fr-date">${r.date}</span>` : ''}
-            <h3>${r.title}</h3>
-            <p>${r.blurb}</p>
-            <a href="${r.pdf}" target="_blank" class="read-link">Read the full report (PDF) →</a>
-          </div>
+        <div class="rpt rpt-home">
+          <a href="${r.pdf}" target="_blank" rel="noopener" class="book-link" aria-label="Open ${r.title} (PDF)">${uvigBook(r)}</a>
+          <span class="rpt-actions">
+            <a href="${r.pdf}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read</a>
+            <a href="${r.pdf}" download class="btn btn-ghost btn-sm">Download</a>
+          </span>
         </div>
       </div>
     `).join('');
@@ -387,70 +406,39 @@ document.addEventListener('DOMContentLoaded', () => (window.UVIG_READY || (fn =>
     const dotsEl = document.getElementById('frDots');
     const prevBtn = document.getElementById('frPrev');
     const nextBtn = document.getElementById('frNext');
-    if (reports.length < 2) { prevBtn.style.display = 'none'; nextBtn.style.display = 'none'; return; }
-
-    dotsEl.innerHTML = reports.map((_, i) => `<button class="fr-dot${i === 0 ? ' active' : ''}" aria-label="Go to report ${i + 1}"></button>`).join('');
-    const dots = [...dotsEl.children];
     const slides = [...track.children];
     const total = reports.length;
     let index = Math.max(0, reports.findIndex(r => r.isNew));
-    if (index === 0 && !reports[0].isNew) index = Math.floor((total - 1) / 2); // otherwise open on the middle report
-    let dragging = false, startX = 0, startOffset = 0;
+    if (index === 0 && !reports[0].isNew) index = Math.floor((total - 1) / 2);
+    dotsEl.innerHTML = reports.map((_, i) => `<button class="fr-dot" aria-label="Show report ${i + 1}"></button>`).join('');
+    const dots = [...dotsEl.children];
 
-    // Centers the active slide in the viewport, so its neighbors peek in on either side.
-    function offsetFor(i) {
-      const slideWidth = slides[0].getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(track).gap) || 0;
-      const viewportWidth = carousel.getBoundingClientRect().width;
-      return (viewportWidth - slideWidth) / 2 - i * (slideWidth + gap);
-    }
-    // Nav arrows are centered on the image's actual rendered height (it scales
-    // with card width via aspect-ratio, so this is re-measured on every resize).
-    function positionNav() {
-      const img = slides[0].querySelector('.fr-image');
-      if (img) carousel.style.setProperty('--fr-image-h', img.getBoundingClientRect().height + 'px');
-    }
-    function update(animate) {
-      track.style.transition = animate === false ? 'none' : '';
-      track.style.transform = `translateX(${offsetFor(index)}px)`;
-      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    function update() {
+      slides.forEach((s, i) => {
+        const pos = Math.max(-2, Math.min(2, i - index));
+        s.dataset.pos = pos;
+        s.setAttribute('aria-hidden', Math.abs(pos) > 1 ? 'true' : 'false');
+      });
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
-      positionNav();
     }
     function goTo(i) { index = Math.max(0, Math.min(total - 1, i)); update(); }
-
     prevBtn.addEventListener('click', () => goTo(index - 1));
     nextBtn.addEventListener('click', () => goTo(index + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-    slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== index) goTo(i); }));
-    window.addEventListener('resize', () => update(false));
-
-    track.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startX = e.clientX;
-      startOffset = offsetFor(index);
-      track.style.transition = 'none';
-      track.setPointerCapture(e.pointerId);
+    // A side cover comes forward when clicked; the front cover opens the PDF.
+    slides.forEach((s, i) => s.addEventListener('click', (e) => {
+      if (i !== index) { e.preventDefault(); goTo(i); }
+    }, true));
+    let startX = null;
+    carousel.addEventListener('pointerdown', e => { startX = e.clientX; });
+    carousel.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (dx < -50) goTo(index + 1); else if (dx > 50) goTo(index - 1);
     });
-    track.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      track.style.transform = `translateX(${startOffset + dx}px)`;
-    });
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.clientX - startX;
-      const slideWidth = slides[0].getBoundingClientRect().width;
-      if (Math.abs(dx) > slideWidth * 0.18) goTo(index + (dx < 0 ? 1 : -1));
-      else update();
-    }
-    track.addEventListener('pointerup', endDrag);
-    track.addEventListener('pointercancel', endDrag);
-
-    update(false);
+    update();
   })();
 
   // ---- 3. Subtle 3D tilt on card hover (elements with .tilt-card), desktop only ----

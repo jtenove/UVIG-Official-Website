@@ -219,6 +219,8 @@ const UVIG_REPORTS = [
     blurb: "The defensive $5.0T consumer staples sector: steady demand against rising costs, tariffs and rates. Covers General Mills, Coca-Cola, P&G and Costco.",
     pdf: "report-consumer-staples-2026.pdf",
     cover: "report-cover-consumer-staples-2026.jpg",
+    pdfCover: "report-page-consumer-staples-2026.jpg",
+    coverArt: "report-art-consumer-staples-2026.jpg",
     isNew: true
   },
   {
@@ -228,7 +230,9 @@ const UVIG_REPORTS = [
     date: "October 2025",
     blurb: "Healthcare growth drivers: AI in clinical care and an aging population. Covers J&J, Roche, UnitedHealth and Medtronic.",
     pdf: "report-healthcare-2025.pdf",
-    cover: "report-cover-healthcare-2025.jpg"
+    cover: "report-cover-healthcare-2025.jpg",
+    pdfCover: "report-page-healthcare-2025.jpg",
+    coverArt: "report-art-healthcare-2025.jpg"
   },
   {
     title: "Sector Report: Transportation",
@@ -237,7 +241,9 @@ const UVIG_REPORTS = [
     date: "November 2025",
     blurb: "The $8.54T global transportation sector: freight, sustainability and digitization. Covers Delta, Maersk and CN Rail.",
     pdf: "report-transportation-2025.pdf",
-    cover: "report-cover-transportation-2025.jpg"
+    cover: "report-cover-transportation-2025.jpg",
+    pdfCover: "report-page-transportation-2025.jpg",
+    coverArt: "report-art-transportation-2025.jpg"
   },
   {
     title: "Sector Report: Consumer Discretionary",
@@ -246,7 +252,9 @@ const UVIG_REPORTS = [
     date: "September 2025",
     blurb: "The $13.66T consumer discretionary market: digitization and sustainability. Covers Amazon, McDonald's, Nike and Tesla.",
     pdf: "report-consumer-discretionary-2025.pdf",
-    cover: "report-cover-consumer-discretionary-2025.jpg"
+    cover: "report-cover-consumer-discretionary-2025.jpg",
+    pdfCover: "report-page-consumer-discretionary-2025.jpg",
+    coverArt: "report-art-consumer-discretionary-2025.jpg"
   }
 ];
 
