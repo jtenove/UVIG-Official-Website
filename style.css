@@ -1880,3 +1880,28 @@ footer{border-radius:0; padding:64px 0 32px; color:var(--on-navy-muted);}
 .fr-next{right:max(8px, calc(50% - var(--fr-w) * 1.9));}
 .fr-dots{position:absolute; left:0; right:0; bottom:0; margin:0;}
 @media (max-width:640px){ .fr-prev{left:6px;} .fr-next{right:6px;} }
+
+/* ---------- Team page ---------- */
+.team-sticky, .team-presidents-grid{display:none;}
+@media (max-width:860px){
+  /* One continuous list: Presidents, External, Internal, Board (then Members). A header for the group
+     you're in stays pinned under the site header and is replaced by the next group as you scroll. */
+  .page-team header.masthead.hide{transform:none !important;}
+  .page-team section > .wrap{display:flex; flex-direction:column;}
+  .team-tabs{display:none !important;}
+  .team-presidents{order:1;} #external{order:2;} #internal{order:3;} #board{order:4;} #members{order:5;}
+  .page-team .team-panel, .page-team .team-panel.leaving{display:block !important; animation:none; margin-bottom:12px; scroll-margin-top:120px;}
+  .team-presidents{scroll-margin-top:120px; margin-bottom:12px;}
+  .team-sticky{
+    display:block; position:sticky; top:68px; z-index:5; margin:0 calc(-1 * var(--gutter)) 16px; padding:14px var(--gutter);
+    background:var(--paper); border-bottom:1px solid var(--line);
+    font:600 var(--fs-h3)/1.2 var(--serif); color:var(--navy-900);
+  }
+  .team-presidents .leadership-band{display:none;}
+  .team-presidents-grid{display:grid; grid-template-columns:minmax(0,1fr);}
+  .team-desc{margin-bottom:16px;}
+  .page-team section{padding-top:24px;}
+}
+
+/* Sticky elements (header, team group headers) need body not to be a scroll container: clip instead of hide */
+body{overflow-x:clip;}
