@@ -1959,8 +1959,8 @@ body{overflow-x:clip;}
   /* the section fade replaces the per-element reveals here */
   .snap-desktop .page-home .reveal, .snap-desktop .page-home .reveal.stagger > *{opacity:1; transform:none; transition:none;}
 
-  html.snap-touch{scroll-snap-type:y proximity;}
-  .snap-touch .page-home > section:not(.hero-carousel), .snap-touch .page-home > footer{scroll-snap-align:start;}
+  html.snap-touch{scroll-snap-type:y mandatory; overscroll-behavior-y:none;}
+  .snap-touch .page-home > section, .snap-touch .page-home > footer{scroll-snap-align:start; scroll-snap-stop:always;}
   .snap-touch .page-home > footer{scroll-snap-align:end;}
   .snap-touch .page-home > section:not(.hero-carousel){
     min-height:100svh; padding:84px 0 40px; display:flex; flex-direction:column; justify-content:center;
@@ -2013,4 +2013,25 @@ section[data-in] .fx-stagger > *:nth-child(4){transition-delay:1.1s;}
   .comm-body .num{font-size:40px;}
   .fx-stagger.comm-grid > *{opacity:.45;}
   section[data-in] .fx-stagger.comm-grid > *.is-active{opacity:1;}
+}
+
+/* Phones: keep each snapped screen compact so one swipe = one view */
+@media (max-width:860px){
+  .snap-touch .nl-promo-cover{max-width:62%; margin:0 auto;}
+  .snap-touch .newsletter-promo{padding:28px 22px;}
+  .snap-touch .nl-promo-grid{gap:18px;}
+  .snap-touch .involved-card .ic-frame, .snap-touch .involved-card .ic-image{height:150px;}
+  .snap-touch .involved-grid{gap:18px; margin-top:20px;}
+}
+@media (max-width:860px){
+  .snap-touch .hero-carousel{height:100svh; min-height:560px;}
+  /* Get involved as compact rows so the whole section fits one screen */
+  .snap-touch .involved-grid{grid-template-columns:minmax(0,1fr);}
+  .snap-touch .involved-card{display:grid; grid-template-columns:128px minmax(0,1fr); column-gap:16px; align-items:center;}
+  .snap-touch .involved-card .ic-frame{grid-row:1 / span 2; margin:0; height:92px;}
+  .snap-touch .involved-card .ic-image{height:92px;}
+  .snap-touch .involved-card h3{align-self:end; margin:0;}
+  .snap-touch .involved-card p{align-self:start;}
+  .snap-touch .ic-puzzle .pp-grid{grid-template-columns:repeat(7, 9px); grid-template-rows:repeat(7, 9px); gap:2px;}
+  .snap-touch .ic-puzzle .pp-cell{width:9px; height:9px; border-radius:2px;}
 }
