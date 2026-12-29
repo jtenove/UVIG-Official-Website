@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       header.classList.toggle('scrolled', y > 8);
-      if (y > lastY && y > 120) {
+      // Home keeps its header visible once you leave the landing screen; other pages hide it while scrolling down.
+      if (y > lastY && y > 120 && !document.body.classList.contains('page-home')) {
         header.classList.add('hide');
       } else {
         header.classList.remove('hide');
