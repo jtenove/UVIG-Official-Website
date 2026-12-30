@@ -55,6 +55,7 @@
 
     <div class="hero-carousel-content hero-carousel-content-center">
       <h1 data-content="home.hero.title">UVic Investment Group</h1>
+      <p class="lede" data-content="home.hero.lede">A student-run club at the University of Victoria, connecting students with capital markets through research, events and mentorship.</p>
       <div class="hero-actions">
         <a href="events.html" class="btn btn-primary" data-content="home.hero.button1">Upcoming Events</a>
         <a href="research.html" class="btn btn-ghost" data-content="home.hero.button3">Explore Research</a>
@@ -82,6 +83,7 @@
         <h2 data-content="home.research.heading">Featured Research</h2>
         <span class="section-note"><a href="research.html">View all →</a></span>
       </div>
+      <p class="section-sub reveal">Sector reports written and reviewed by our student analysts. Hover a cover to preview it, then read or download the full report.</p>
       <div class="fr-carousel reveal">
         <div class="fr-track" id="frTrack"></div>
         <button class="fr-nav fr-prev" id="frPrev" aria-label="Previous report">
@@ -102,6 +104,7 @@
         <h2 data-content="home.recent.heading">Recent Events</h2>
         <span class="section-note"><a href="events.html#past">View all →</a></span>
       </div>
+      <p class="section-sub reveal">Panels, workshops and socials we have hosted this term. Open one to see the full event and photos.</p>
       <div class="re-carousel reveal" id="reCarousel">
         <div class="re-track" id="reTrack"></div>
         <button class="fr-nav re-next" id="reNext" aria-label="Next event">
@@ -117,6 +120,7 @@
       <div class="section-head reveal">
         <h2 data-content="home.about.title">Our Community</h2>
       </div>
+      <p class="section-sub reveal">A student-run club of members, analysts and industry guests. Here is who we are, in numbers.</p>
       <div class="comm-grid fx-stagger">
         <a href="join.html" class="comm-card">
           <span class="comm-media"><img src="photo-css-lunch-1.jpg" alt="" loading="lazy" data-content-img="home.stats.membersImage"></span>
@@ -150,11 +154,14 @@
   <section class="band-section" id="investors-club"><div class="newsletter-promo reveal">
     <div class="wrap">
       <div class="nl-promo-grid">
-        <a class="nl-promo-cover" href="https://uvig-newsletter.beehiiv.com/" target="_blank" rel="noopener" aria-label="Read The Investors Club">
-          <img src="photo-investors-club.jpg" alt="The Investors Club, by the UVic Investment Group" data-content-img="home.newsletter.cover" loading="lazy">
-        </a>
+        <div class="nl-issues" id="nlIssues">
+          <div class="nl-issues-track" id="nlTrack"></div>
+          <button class="nl-arrow nl-prev" id="nlPrev" aria-label="Newer issue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="nl-arrow nl-next" id="nlNext" aria-label="Older issue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
         <div class="nl-promo-text">
           <h2 data-content="home.newsletter.title">Our newsletter, every other Tuesday</h2>
+          <p class="nl-sub">The Investors Club brings a short market recap, campus events and internships to your inbox. Browse recent issues or open the latest.</p>
           <ul class="nl-promo-list">
             <li data-content="home.newsletter.item1">5 minute Market Recap, designed for UVic students</li>
             <li data-content="home.newsletter.item2">Upcoming campus events</li>
@@ -174,6 +181,7 @@
       <div class="section-head reveal">
         <h2 data-content="home.involved.heading">Three Ways to Get Involved</h2>
       </div>
+      <p class="section-sub reveal">Come to an event, play the weekly puzzle or read our newsletter. Start wherever suits you.</p>
       <div class="involved-grid reveal stagger">
         <a href="events.html" class="involved-card tilt-card">
           <div class="ic-frame"><div class="ic-image" data-content-bg="home.involved1.image" style="background-image:url('photo-mckinnon-building.jpg');"></div></div>
@@ -318,6 +326,26 @@ UVIG_READY(function () {
     });
     window.addEventListener('resize', update);
     update();
+  })();
+
+
+  // ---- Newsletter issues carousel: newest first; each cover opens that issue ----
+  (function(){
+    const track = document.getElementById('nlTrack');
+    if (!track || typeof UVIG_NEWSLETTERS === 'undefined') return;
+    track.innerHTML = UVIG_NEWSLETTERS.map(n => `
+      <a class="nl-issue" href="${n.url}" target="_blank" rel="noopener" aria-label="Read The Investors Club, issue ${n.issue}">
+        <img src="${n.cover || 'photo-investors-club.jpg'}" alt="" loading="lazy">
+        <span class="nl-issue-tag"><b>Issue ${n.issue}</b><i>${n.date.replace(/, \d{4}$/, '')}</i></span>
+      </a>`).join('');
+    const prev = document.getElementById('nlPrev'), next = document.getElementById('nlNext');
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 14 : 300);
+    const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
   })();
 
   // ---- Upcoming events: single poster banner (next confirmed, not-yet-happened event) ----
