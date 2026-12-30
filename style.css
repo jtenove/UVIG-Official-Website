@@ -2028,3 +2028,19 @@ section[data-in] .fx-stagger > *:nth-child(4){transition-delay:1.1s;}
 .nl-arrow:disabled{opacity:0; pointer-events:none;}
 .nl-prev{left:8px;} .nl-next{right:8px;}
 @media (max-width:640px){ .nl-issue{flex-basis:82%;} .section-sub{margin-top:-14px; font-size:var(--fs-small);} }
+
+/* ---------- Newsletter card: larger, with a clear "Read issue" cue on each cover ---------- */
+.newsletter-promo{padding:72px 64px;}
+.nl-promo-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:56px;}
+.nl-issue{flex:0 0 88%;}
+.nl-issue-cta{position:absolute; right:14px; bottom:12px; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:#fff; color:var(--navy-900); font:600 var(--fs-small)/1 var(--sans); box-shadow:0 6px 16px rgba(0,0,0,.28); transition:background .25s ease, color .25s ease, transform .25s var(--ease);}
+.nl-issue-cta svg{width:14px; height:14px;}
+.nl-issue:hover .nl-issue-cta, .nl-issue:focus-visible .nl-issue-cta{background:var(--brass); color:var(--navy-900); transform:translateY(-2px);}
+.nl-issue:focus-visible{outline:2px solid #fff; outline-offset:3px;}
+.nl-promo-grid .nl-promo-text h2{font-size:clamp(32px, 3.6vw, 44px); max-width:16ch;}
+.nl-sub{font-size:var(--fs-lead); max-width:40ch;}
+.nl-promo-list li{font-size:var(--fs-lead); padding-top:12px; padding-bottom:12px;}
+.nl-promo-actions .btn{min-height:52px; padding:0 32px;}
+@media (min-width:1025px){ .snap-desktop .page-home > section#investors-club{padding-top:84px; padding-bottom:36px;} .newsletter-promo{min-height:calc(100vh - 150px); display:flex; align-items:center;} .newsletter-promo .wrap{width:100%;} }
+@media (max-width:860px){ .newsletter-promo{padding:36px 22px;} .nl-promo-grid{grid-template-columns:minmax(0,1fr); gap:28px;} .nl-issue{flex-basis:86%;} .nl-promo-grid .nl-promo-text h2{font-size:30px;} }
+@media (max-width:640px){ .nl-issue-tag{top:12px; bottom:auto;} .nl-issue::after{background:linear-gradient(180deg, rgba(8,20,40,.55) 0, rgba(8,20,40,0) 34%);} .nl-issue-cta{padding:7px 12px;} }

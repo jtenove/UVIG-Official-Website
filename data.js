@@ -359,10 +359,10 @@ const UVIG_TEAM = {
 // Published issues of The Investors Club (newest first). Each card opens that issue on beehiiv.
 // Add a `cover` image path per issue to replace the shared cover.
 const UVIG_NEWSLETTERS = [
-  { issue: "06", date: "December 8, 2026",  url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-06" },
-  { issue: "05", date: "November 24, 2026", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-05" },
-  { issue: "04", date: "November 10, 2026", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-04" },
-  { issue: "03", date: "October 27, 2026",  url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-03" },
-  { issue: "02", date: "October 13, 2026",  url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-02" },
-  { issue: "01", date: "September 29, 2026", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-01" }
+  { issue: "06", date: "December 8, 2026",  cover: "newsletter-cover-06.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-06" },
+  { issue: "05", date: "November 24, 2026", cover: "newsletter-cover-05.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-05" },
+  { issue: "04", date: "November 10, 2026", cover: "newsletter-cover-04.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-04" },
+  { issue: "03", date: "October 27, 2026",  cover: "newsletter-cover-03.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-03" },
+  { issue: "02", date: "October 13, 2026",  cover: "newsletter-cover-02.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-02" },
+  { issue: "01", date: "September 29, 2026", cover: "newsletter-cover-01.jpg", url: "https://uvig-newsletter.beehiiv.com/p/the-investors-club-issue-01" }
 ];

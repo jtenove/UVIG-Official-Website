@@ -337,6 +337,7 @@ UVIG_READY(function () {
       <a class="nl-issue" href="${n.url}" target="_blank" rel="noopener" aria-label="Read The Investors Club, issue ${n.issue}">
         <img src="${n.cover || 'photo-investors-club.jpg'}" alt="" loading="lazy">
         <span class="nl-issue-tag"><b>Issue ${n.issue}</b><i>${n.date.replace(/, \d{4}$/, '')}</i></span>
+        <span class="nl-issue-cta">Read issue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>`).join('');
     const prev = document.getElementById('nlPrev'), next = document.getElementById('nlNext');
     const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 14 : 300);
